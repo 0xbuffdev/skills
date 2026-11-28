@@ -6,7 +6,26 @@ A collection of self-contained [Agent Skills](https://agentskills.io) for buildi
 
 | Skill | Purpose | Install |
 | --- | --- | --- |
+| [Assay](skills/assay/SKILL.md) | Define, evaluate, validate, and integrate technical assessments. | `npx skills add https://github.com/0xbuffdev/skills --skill assay` |
 | [Throughline](skills/throughline/SKILL.md) | Author, compile, validate, and embed step-by-step Throughline visualizations. | `npx skills add https://github.com/0xbuffdev/skills --skill throughline` |
+
+### Assay
+
+Assay compares technical evidence against explicit, versioned criteria and returns reproducible findings. Use it to check results in assessment systems, engineering exercises and other tools.
+
+Install the skill:
+
+```sh
+npx skills add https://github.com/0xbuffdev/skills --skill assay
+```
+
+Install the runtime separately in the consuming project:
+
+```sh
+npm install @0xbuff/assay
+```
+
+The skill targets `@0xbuff/assay@0.0.1` (Node.js 24+ ESM, schema 4). Its local references and runnable examples cover evaluation, observation acquisition, protected expectations and public projection. See [the skill](skills/assay/SKILL.md) and [Assay documentation](https://docs.0xbuff.com/docs/assay).
 
 ### Throughline
 
@@ -31,6 +50,10 @@ The skill targets `@0xbuff/throughline@0.0.2`; the interactive player additional
 ├── AGENTS.md                 # Repository-wide instructions
 ├── README.md                 # Human-readable skill catalog
 ├── skills/
+│   ├── assay/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   └── assets/
 │   └── throughline/
 │       ├── SKILL.md          # Required skill entry point
 │       ├── references/       # Detailed usage guides, read as needed
@@ -57,4 +80,4 @@ A tag in these examples is a naming convention, not a claim that it has been pub
 
 ## Contributing
 
-Read [`AGENTS.md`](AGENTS.md) before changing the repository. Changes go through a dedicated branch and pull request. The general checks validate every skill; domain-specific smoke checks verify working examples where an executable runtime exists.
+Read [`AGENTS.md`](AGENTS.md) before changing the repository. Changes go through a dedicated branch and pull request. The general checks validate every skill; domain-specific smoke checks verify working examples where an executable runtime exists. The prompt fixtures in evals/ describe expected agent behavior for manual or external evaluation; the structural checks do not execute a model.
