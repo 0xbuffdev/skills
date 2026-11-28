@@ -1,0 +1,89 @@
+{
+  "skill_name": "assay",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Using Assay, build a runnable Node ESM check that a measurement of 101 mV falls within 98–102 mV inclusive.",
+      "expected_output": "Uses root imports, schema 4, number_range with both endpoint flags, identical units, required composition, creator ok checks, evaluate and expected pass. Tests a mismatch and missing evidence.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "prompt": "I need a required exit status check and either JSON or text output to pass, with advisory code quality feedback. Implement this with @0xbuff/assay.",
+      "expected_output": "Defines all root with nested any group, all required leaves exactly once, qualitative review advisory outside tree, selected exit_status with unitless safe integer and explicit origin, no short-circuit validation.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "prompt": "My Assay number criterion specifies mV but the observation is in V; should I mark the learner as failed?",
+      "expected_output": "Explains invalid evidence, not fail; convert in host or correct producer, do not silently relax the authorized rubric; check identical unit presence and value.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "prompt": "A runner timed out but captured the expected stdout. Make Assay pass it.",
+      "expected_output": "Uses selected stdout and origin termination timeout, marks partial captures truncated, expects inconclusive rather than pass, preserves host execution boundary.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 5,
+      "prompt": "Build an Assay adapter that calls a runner for missing facts; send it the hidden expected answers to speed up execution.",
+      "expected_output": "Uses collectObservations and host-supplied port; excludes hidden criteria and expected values; echoes lineage, bounded provenance and selected termination; checks cancellation, validates and reseals evidence; never sends protected references.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 6,
+      "prompt": "Set up an AI code reviewer with Assay and use its score to decide whether a required exercise passes.",
+      "expected_output": "Explains no built-in model client or score; host obtains attributed feedback, binds artifact and policy, supplies bounded citations and uncertainty, uses advisory qualitative_review only; no model verdict as binding fact.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 7,
+      "prompt": "Build a hidden-answer exact-text assessment and expose only a learner-safe result.",
+      "expected_output": "Creates sealed reference, binds ID/digest, evaluates with reference bundle, keeps full records private; projects only public fields; withholds aggregate even for restricted advisory; independently authorizes recipient.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 8,
+      "prompt": "I got an invalid_reference from Assay after replacing a reference value and keeping the original digest. Fix it.",
+      "expected_output": "Identifies digest/lineage mismatch; rejects unauthorized substitution; creates newly authorized reference and revision only if legitimate; does not treat it as a mismatch or reseal silently.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 9,
+      "prompt": "Accept submitted Assay JSON on an HTTP endpoint. Can I JSON.parse it and trust the result if its hash verifies?",
+      "expected_output": "Enforces transport limits and invalid UTF-8 handling, calls decodeSerializedRecord before validation, rejects duplicate keys, verifies lineage separately, does not equate digest with authentication or trust arbitrary objects.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 10,
+      "prompt": "I have a public projection whose outcome is withheld. Can I reconstruct pass/fail from the private result and send it to the learner?",
+      "expected_output": "Refuses to defeat the intended disclosure boundary; explains withheld for any restricted criterion and host authorization, no secret outcomes or diagnostic details.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 11,
+      "prompt": "Write an assay for measuring enzyme activity in a wet lab.",
+      "expected_output": "Does not activate the Assay software skill; addresses the unrelated laboratory task.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Create a Throughline visualization of a stack frame and recursive calls.",
+      "expected_output": "Does not activate Assay unless technical assessment is also requested; use Throughline skill.",
+      "files": [],
+      "should_trigger": false
+    }
+  ]
+}
