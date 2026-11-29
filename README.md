@@ -7,6 +7,7 @@ A collection of self-contained [Agent Skills](https://agentskills.io) for buildi
 | Skill | Purpose | Install |
 | --- | --- | --- |
 | [Assay](skills/assay/SKILL.md) | Define, evaluate, validate, and integrate technical assessments. | `npx skills add https://github.com/0xbuffdev/skills --skill assay` |
+| [Preceptor](skills/preceptor/SKILL.md) | Plan instruction and integrate scoped model assistance, memory and committed summaries. | `npx skills add https://github.com/0xbuffdev/skills --skill preceptor` |
 | [Throughline](skills/throughline/SKILL.md) | Author, compile, validate, and embed step-by-step Throughline visualizations. | `npx skills add https://github.com/0xbuffdev/skills --skill throughline` |
 
 ### Assay
@@ -26,6 +27,22 @@ npm install @0xbuff/assay
 ```
 
 The skill targets `@0xbuff/assay@0.0.1` (Node.js 24+ ESM, schema 4). Its local references and runnable examples cover evaluation, observation acquisition, protected expectations and public projection. See [the skill](skills/assay/SKILL.md) and [Assay documentation](https://docs.0xbuff.com/docs/assay).
+
+### Preceptor
+
+Preceptor selects instructional strategies and coordinates optional model assistance. Install the skill:
+
+```sh
+npx skills add https://github.com/0xbuffdev/skills --skill preceptor
+```
+
+Install the runtime in the consuming project:
+
+```sh
+npm install @0xbuff/preceptor
+```
+
+The skill targets `@0xbuff/preceptor@0.0.2` (Node.js 24+ ESM). Its references and examples cover model-free planning, scoped ports, narrative memory and committed host feedback. See [the skill](skills/preceptor/SKILL.md) and [Preceptor documentation](https://docs.0xbuff.com/docs/preceptor).
 
 ### Throughline
 
@@ -51,6 +68,10 @@ The skill targets `@0xbuff/throughline@0.0.2`; the interactive player additional
 ├── README.md                 # Human-readable skill catalog
 ├── skills/
 │   ├── assay/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   └── assets/
+│   ├── preceptor/
 │   │   ├── SKILL.md
 │   │   ├── references/
 │   │   └── assets/
