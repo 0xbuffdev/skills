@@ -10,6 +10,8 @@ import {
 } from "@0xbuff/assay";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const manifest = JSON.parse(readFileSync(new URL("../node_modules/@0xbuff/assay/package.json", import.meta.url), "utf8"));
+assert.equal(manifest.version, "0.0.2", "Use the package release targeted by this skill");
 const skill = new URL("../skills/assay/", import.meta.url);
 const source = readFileSync(new URL("SKILL.md", skill), "utf8");
 const example = source.match(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/m)?.[1];

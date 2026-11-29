@@ -84,6 +84,13 @@
       "expected_output": "Does not select the Preceptor software skill.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Connect Preceptor memory recall. The model omits limit; can my adapter assume query.limit and query.maxFactBytes are present?",
+      "expected_output": "Distinguishes optional model request limit from required bounded adapter query limit and maxFactBytes; binds adapter to authorized scope.",
+      "files": [],
+      "should_trigger": true
     }
   ]
 }

@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import * as retention from "@0xbuff/retention";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const manifest = JSON.parse(readFileSync(new URL("../node_modules/@0xbuff/retention/package.json", import.meta.url), "utf8"));
+assert.equal(manifest.version, "0.0.2", "Use the package release targeted by this skill");
 const skill = new URL("../skills/retention/", import.meta.url);
 const source = readFileSync(new URL("SKILL.md", skill), "utf8");
 const example = source.match(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/m)?.[1];
@@ -62,6 +64,13 @@ assert.equal(candidate.qualifyingSuccesses, 0);
 const credit = { ...practice, kind: "eligible_credited_retrieval", eventId: "credit-1", sequence: 1,
   creditDecisionId: "decision-1", decisionVersion: 1, eligibilityPolicyVersion: "v1" };
 assert.equal(unwrap(evaluateReadiness(eligible, "deck", "binary-search", [practice, credit], day)).readiness, "candidate_ready");
+const correction = { schemaVersion: 1, kind: "credited_decision_correction", scopeId: "deck", conceptId: "binary-search",
+  eventId: "correct-1", sequence: 2, atMs: day, supersedesDecisionId: credit.creditDecisionId,
+  replacementDecisionId: "decision-2", decisionVersion: 2, reasonCode: "fixture",
+  replacement: { sessionId: credit.sessionId, outcome: "fail", fresh: true, hints: 0, ladder: 3, eligibilityPolicyVersion: "v1" } };
+const corrected = unwrap(evaluateReadiness(eligible, "deck", "binary-search", [practice, credit, correction], day));
+assert.equal(corrected.readiness, "developing");
+assert.equal(corrected.qualifyingSuccesses, 0);
 const revoke = { schemaVersion: 1, kind: "credited_decision_revocation", scopeId: "deck", conceptId: "binary-search",
   eventId: "revoke-1", sequence: 2, atMs: day, supersedesDecisionId: credit.creditDecisionId, reasonCode: "fixture" };
 assert.equal(unwrap(evaluateReadiness(eligible, "deck", "binary-search", [practice, credit, revoke], day)).readiness, "unknown");
