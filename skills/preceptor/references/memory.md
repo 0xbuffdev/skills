@@ -6,7 +6,7 @@ Keep narrative facts (struggle, preference, observation) separate from official 
 
 MemoryPort methods are optional async functions:
 
-- recall(query, signal): query has optional topic, limit and maxFactBytes. Return kind facts, facts array and completeness complete/truncated, or kind unavailable with reason denied, unavailable or transient.
+- recall(query, signal): query has optional topic and required limit and maxFactBytes. Distinguish this adapter query from the model's recall arguments, where limit is optional. Return kind facts, facts array and completeness complete/truncated, or kind unavailable with reason denied, unavailable or transient.
 - remember(proposal, invocation, signal): proposal action create or update, kind and text; update includes factId and expectedRevision.
 - forget(request, invocation, signal): request contains factId and expectedRevision.
 

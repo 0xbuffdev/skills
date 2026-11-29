@@ -7,6 +7,8 @@ import * as preceptor from "@0xbuff/preceptor";
 const { planInstruction, runInstruction, projectCommittedSummary,
   POLICY_REVISION, SUMMARY_SCHEMA_VERSION, SESSION_LIMITS } = preceptor;
 const root = fileURLToPath(new URL("../", import.meta.url));
+const manifest = JSON.parse(readFileSync(new URL("../node_modules/@0xbuff/preceptor/package.json", import.meta.url), "utf8"));
+assert.equal(manifest.version, "0.0.2", "Use the package release targeted by this skill");
 const skill = new URL("../skills/preceptor/", import.meta.url);
 const source = readFileSync(new URL("SKILL.md", skill), "utf8");
 const example = source.match(/^\x60{3}js\n([\s\S]*?)^\x60{3}$/m)?.[1];
@@ -82,6 +84,24 @@ const mismatch = await runInstruction(scoped, { assistance: "generate", text: "H
 });
 assert.equal(mismatch.status, "incomplete_context");
 assert.equal(mismatch.toolOutcomes[0].reason, "source_mismatch");
+
+const recallHost = { ...host, grants: ["memory.recall"], consent: ["memory.recall"], installed: ["memory.recall"] };
+let recallCalls = 0;
+const recalled = await runInstruction(recallHost, { assistance: "generate", text: "Help" }, {
+  model: { ...attribution, async generate(input) {
+    if (!input.context.toolResults.length) return { kind: "tools", attribution,
+      requests: [{ callId: "recall-1", operation: "memory.recall", arguments: {} }] };
+    return { kind: "final", attribution, text: "Try an example." };
+  } },
+  memory: { async recall(query) {
+    recallCalls++;
+    assert.ok(Number.isSafeInteger(query.limit) && query.limit >= 0);
+    assert.ok(Number.isSafeInteger(query.maxFactBytes) && query.maxFactBytes >= 0);
+    return { kind: "facts", facts: [], completeness: "complete" };
+  } },
+});
+assert.equal(recalled.status, "completed");
+assert.equal(recallCalls, 1);
 
 const defence = planInstruction({ ...scoped, mode: "defense_preparation" }, { assistance: "plan" });
 assert.equal(defence.status, "completed");

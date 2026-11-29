@@ -1,0 +1,89 @@
+{
+  "skill_name": "retention",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use Retention to calculate the first due review for a binary search concept after a practice pass.",
+      "expected_output": "Uses root exports, versioned policy, explicit clock and scoped event, checks ok, returns due queue only at or after due time.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "prompt": "Build spaced review scheduling in my learning app using @0xbuff/retention. An early pass should advance the interval.",
+      "expected_output": "Preserves early pass stage and due time; due pass advances; tests retry and support rules.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "prompt": "Implement Retention local calendar reviews across a daylight-saving transition.",
+      "expected_output": "Uses caller-provided calendarProfile with coverage and sorted transitions; distinguishes elapsed and civil days; tests gap/fold and insufficient coverage.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "prompt": "I want to pass only the latest Retention event to advanceReview, without the prior history.",
+      "expected_output": "Requires exact prior identity and complete prior history; explicit rebuild if incompatible; no partial state.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 5,
+      "prompt": "Use Retention to revoke a credited decision, correct a prior one and delete an event that has not arrived.",
+      "expected_output": "Preserves durable sequence, exact successor versions, original effective time, tombstone and full replay; no physical erasure claim.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 6,
+      "prompt": "A practice pass has fresh=true, hints=0 and ladder=3. Count it as a qualifying credited success.",
+      "expected_output": "Keeps practice scheduling separate; only independently admitted credited evidence qualifies; no automatic credit.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 7,
+      "prompt": "I have two qualifying Retention passes in the same session. Make candidate_ready by waiting a day.",
+      "expected_output": "Checks distinct session and actual first/last qualifying span; waiting alone cannot satisfy thresholds; candidate advisory.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 8,
+      "prompt": "Rank Retention due items by overdue time, support and prerequisite relations. Skip validation when limit is zero.",
+      "expected_output": "Uses same policy scope clock; validates relations even at zero limit; deterministic score and ties; prerequisites do not block review.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 9,
+      "prompt": "Can I log the Retention watermark as a harmless hash and trust it as authentication?",
+      "expected_output": "Explains canonical history JSON contains event data; protect it and authenticate independently.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 10,
+      "prompt": "My Retention review was computed yesterday, but I want to use it for today's due queue.",
+      "expected_output": "Rebuilds at explicit current clock; checks failures and stale generation; no fabricated implicit time.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 11,
+      "prompt": "Write a marketing customer retention campaign for a SaaS product.",
+      "expected_output": "Does not activate the learning review scheduling skill.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Use Preceptor to choose a tutoring prompt and retrieve a lesson.",
+      "expected_output": "Does not activate Retention unless review scheduling is also requested.",
+      "files": [],
+      "should_trigger": false
+    }
+  ]
+}

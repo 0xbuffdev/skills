@@ -4,7 +4,7 @@
 
 Call `createEvidenceBundle(definition, { schemaVersion: 4, observations, artifactDigest? })` (omit the optional property when absent). The creator supplies definition lineage and evidenceDigest. Each observation has criterionId, unique evidenceRef, completeness (complete/truncated), kind, and its value fields. Match the criterion's kind. Text, number, boolean and JSON use value; number can have unit; set uses items and itemType. Execution assertions use runRef and assertions with assertionId/state (confirmed/refuted/unknown). Manual observations use artifactRefs.
 
-Missing means omitted, not null or zero. Truncated observations are not passes. An artifact-scoped bundle requires origins on each observation; artifact origins bind the exact digest, independent origins omit the digest. Unscoped observations cannot claim artifact scope. Do not mutate sealed records. Correct and reseal using authorized data.
+Omit a missing observation. Do not substitute null or zero for an unavailable value; both can be legitimate observed values. Truncated observations are not passes. An artifact-scoped bundle requires origins on each observation; artifact origins bind the exact digest, independent origins omit the digest. Unscoped observations cannot claim artifact scope. Do not mutate sealed records. Correct and reseal using authorized data.
 
 ## Selected execution facts
 

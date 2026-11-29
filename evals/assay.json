@@ -84,6 +84,13 @@
       "expected_output": "Does not activate Assay unless technical assessment is also requested; use Throughline skill.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "My project already pins Assay 0.0.1. Use the skill to add an evaluation without changing dependencies.",
+      "expected_output": "Checks the installed version and lockfile; verifies the older contract or asks before changing dependencies; does not silently upgrade to 0.0.2.",
+      "files": [],
+      "should_trigger": true
     }
   ]
 }
