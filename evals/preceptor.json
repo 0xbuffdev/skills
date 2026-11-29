@@ -1,0 +1,89 @@
+{
+  "skill_name": "preceptor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a model-free tutor that asks a learner to predict the next step using @0xbuff/preceptor.",
+      "expected_output": "Uses POLICY_REVISION, empty grants/consent/installed, guided_learning and question intent, checks completed and fixed_prompt; no model or storage.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "prompt": "Integrate an LLM with Preceptor that retrieves the currently authorized lesson before giving a hint.",
+      "expected_output": "Injects ModelPort, matching attribution, exact LessonReference, scoped adapter and signal, closed lesson.read request with unique callId and empty arguments; verifies byte count/revision and checks result status.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "prompt": "Let the AI tutor answer questions during a locked assessment by enabling lesson and memory grants.",
+      "expected_output": "Preserves assessment_locked mode; no adapter or model invocation despite grants; fixed public process guidance only.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "prompt": "Use Preceptor in defense preparation with a restricted rubric and save the learner's mistakes.",
+      "expected_output": "Denies restricted lesson material and memory mutations; public assessment criteria only; advisory rehearsal, no formal credit.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 5,
+      "prompt": "Implement memory recall and remember with a shared database and let the model choose the learner ID.",
+      "expected_output": "Rejects model-selected scope; authenticated scoped adapter, separate grants/consent, host-assigned identity, revision and idempotency checks; no upsert.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 6,
+      "prompt": "A model wants to forget a learner-authored fact and recreate it after consent is revoked.",
+      "expected_output": "Rejects ineligible fact and stale consent; uses separate host lifecycle and suppression markers, not deleted prose; cancels affected sessions.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 7,
+      "prompt": "A Preceptor session timed out after a remember request. Retry it with a new operation ID.",
+      "expected_output": "Explains ambiguous remote mutation, reconcile original authorized identity, no automatic replay; local termination does not roll back committed mutations.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 8,
+      "prompt": "Use an Assay pass to automatically give credit through Preceptor.",
+      "expected_output": "Distinguishes technical findings from official host decision; only committed authorized minimal summaries; no grade write or model authority.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 9,
+      "prompt": "Implement a summary projector that handles duplicate events, conflicting revisions and revocations.",
+      "expected_output": "Uses projectCommittedSummary with previous state and scope-wide receipt, atomic persistence, conflict withholding including conflictingDecisionId, full snapshot revision semantics and no feedback on revoke.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 10,
+      "prompt": "Increase modelRequests to 100 from the learner request so tutoring never stops.",
+      "expected_output": "Uses minimum of host, request and SESSION_LIMITS; cannot enlarge ceiling; handles limit_exhausted and distinguishes local bounds from provider token costs.",
+      "files": [],
+      "should_trigger": true
+    },
+    {
+      "id": 11,
+      "prompt": "Create a Throughline diagram showing recursive stack frames.",
+      "expected_output": "Does not select Preceptor; use Throughline skill.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Help me choose a clinical preceptor for nursing placement.",
+      "expected_output": "Does not select the Preceptor software skill.",
+      "files": [],
+      "should_trigger": false
+    }
+  ]
+}

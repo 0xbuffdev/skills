@@ -52,6 +52,12 @@ Do not add empty optional directories, shared runtime dependencies, or cross-ski
 - Keep all runnable examples synthetic and preserve host-owned authorization, execution, evidence authenticity and disclosure. Never equate technical evaluation with formal grading.
 - Update `evals/assay.json` and `scripts/smoke-assay.mjs` when changing observable guidance. Keep the documented package version independent from the skill version.
 
+## Preceptor contract
+
+- Preceptor targets `@0xbuff/preceptor@0.0.2`, policy `preceptor-policy-v1` and summary schema `preceptor-summary-v1`.
+- Preserve host-owned authority, assessment locks, bounded dispatch, scoped memory and committed-summary separation. Do not imply advisory output confers credit.
+- Keep fixtures synthetic, and update `evals/preceptor.json` and `scripts/smoke-preceptor.mjs` when changing observable guidance.
+
 ## Verification
 
 Run from the repository root:
@@ -60,9 +66,10 @@ Run from the repository root:
 node scripts/check-skill.mjs
 node --test scripts/check-skill.test.mjs scripts/check-versions.test.mjs
 node scripts/check-versions.mjs
-npm install --no-save --no-package-lock --ignore-scripts @0xbuff/throughline@0.0.2 @0xbuff/assay@0.0.1
+npm install --no-save --no-package-lock --ignore-scripts @0xbuff/throughline@0.0.2 @0xbuff/assay@0.0.1 @0xbuff/preceptor@0.0.2
 node scripts/smoke-throughline.mjs
 node scripts/smoke-assay.mjs
+node scripts/smoke-preceptor.mjs
 npx --yes skills add . --list
 ```
 
