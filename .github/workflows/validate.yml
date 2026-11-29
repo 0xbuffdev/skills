@@ -63,13 +63,15 @@ jobs:
       - name: Test version-bump enforcement
         run: node --test scripts/check-versions.test.mjs
       - name: Install released product packages for tests
-        run: npm install --no-save --no-package-lock --ignore-scripts @0xbuff/throughline@0.0.2 @0xbuff/assay@0.0.1 @0xbuff/preceptor@0.0.2
+        run: npm install --no-save --no-package-lock --ignore-scripts @0xbuff/throughline@0.0.2 @0xbuff/assay@0.0.2 @0xbuff/preceptor@0.0.2 @0xbuff/retention@0.0.2
       - name: Test example diagrams
         run: node scripts/smoke-throughline.mjs
       - name: Test Assay examples and contract boundaries
         run: node scripts/smoke-assay.mjs
       - name: Test Preceptor examples and contract boundaries
         run: node scripts/smoke-preceptor.mjs
+      - name: Test Retention examples and contract boundaries
+        run: node scripts/smoke-retention.mjs
       - name: Check skills CLI
         run: npx --yes skills add . --list
       - name: Verify Claude Code and Codex installation for all skills

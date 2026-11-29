@@ -4,7 +4,7 @@
 
 Call `await runInstruction(host, request, ports, options)`. SessionRequest contains assistance, text, optional intent, history and limits. SessionOptions contains optional limits, requiredLesson, summary authorization and signal. Supply plain data, not proxies. History is complete alternating learner/assistant pairs.
 
-A ModelPort declares provider and model strings plus async generate(input, signal). The input contains policy (revision, mode, strategy, fixed next actions), context (learner text, history, toolResults, optional committedSummary), tools (descriptors) and remaining limits. Keep trusted policy distinct from all retrieved or generated text. Map provider outputs into the closed ModelResponse contract and keep credentials inside the adapter.
+A ModelPort declares provider and model strings plus async generate(input, signal). The input contains policy (revision, mode, strategy, fixed next actions), context (learner text, history, toolResults, optional committedSummary), tools (descriptors) and remaining limits (`remaining`). Keep trusted policy distinct from all retrieved or generated text. Map provider outputs into the closed ModelResponse contract and keep credentials inside the adapter.
 
 Every response includes attribution matching the port's provider/model. Optional usage has inputTokens/outputTokens; these are informational.
 

@@ -1,17 +1,17 @@
 ---
 name: assay
 description: Build, validate, debug, and integrate technical assessments with @0xbuff/assay. Use when defining versioned criteria, comparing evidence, composing required checks, collecting execution facts, adding human or model advisory reviews, handling protected references, or projecting public assessment results with Assay.
-compatibility: Node.js 24+ ESM for @0xbuff/assay@0.0.1.
+compatibility: Node.js 24+ ESM for @0xbuff/assay@0.0.2.
 metadata:
   author: 0xBUFF
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Assay
 
 Assay compares technical evidence against explicit, versioned criteria and returns reproducible findings. Use it to check results in assessment systems, engineering exercises and other tools.
 
-This skill targets package `0.0.1`, schema `4`, evaluator semantics `v0.0.5`, and policy `composed-required-v1`. Check the project's installed package and lockfile before using these contracts. Do not silently upgrade, downgrade or reinterpret another schema. Install with the project's package manager if Assay is absent (for npm, `npm install @0xbuff/assay`). Import from the package root.
+This skill targets package `0.0.2`, schema `4`, evaluator semantics `v0.0.5`, and policy `composed-required-v1`. Check the project's installed package and lockfile before using these contracts. Do not silently upgrade, downgrade or reinterpret another schema. If Assay is absent and installation is appropriate for the task, use the project's package manager and the verified version (npm: `npm install @0xbuff/assay@0.0.2`). Import from the package root.
 
 ## Workflow
 

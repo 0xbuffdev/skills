@@ -48,7 +48,7 @@ Do not add empty optional directories, shared runtime dependencies, or cross-ski
 
 ## Assay contract
 
-- Assay targets `@0xbuff/assay@0.0.1`, schema 4, evaluator semantics v0.0.5 and composed-required-v1.
+- Assay targets `@0xbuff/assay@0.0.2`, schema 4, evaluator semantics v0.0.5 and composed-required-v1.
 - Keep all runnable examples synthetic and preserve host-owned authorization, execution, evidence authenticity and disclosure. Never equate technical evaluation with formal grading.
 - Update `evals/assay.json` and `scripts/smoke-assay.mjs` when changing observable guidance. Keep the documented package version independent from the skill version.
 
@@ -58,6 +58,12 @@ Do not add empty optional directories, shared runtime dependencies, or cross-ski
 - Preserve host-owned authority, assessment locks, bounded dispatch, scoped memory and committed-summary separation. Do not imply advisory output confers credit.
 - Keep fixtures synthetic, and update `evals/preceptor.json` and `scripts/smoke-preceptor.mjs` when changing observable guidance.
 
+## Retention contract
+
+- Retention targets `@0xbuff/retention@0.0.2`, schema 1 and algorithm version `"1"`.
+- Keep practice scheduling separate from independently admitted credited evidence and candidate readiness. The host owns evidence admission, history, authorization, delivery and physical erasure.
+- Keep examples synthetic and update `evals/retention.json` and `scripts/smoke-retention.mjs` when changing observable guidance.
+
 ## Verification
 
 Run from the repository root:
@@ -66,10 +72,11 @@ Run from the repository root:
 node scripts/check-skill.mjs
 node --test scripts/check-skill.test.mjs scripts/check-versions.test.mjs
 node scripts/check-versions.mjs
-npm install --no-save --no-package-lock --ignore-scripts @0xbuff/throughline@0.0.2 @0xbuff/assay@0.0.1 @0xbuff/preceptor@0.0.2
+npm install --no-save --no-package-lock --ignore-scripts @0xbuff/throughline@0.0.2 @0xbuff/assay@0.0.2 @0xbuff/preceptor@0.0.2 @0xbuff/retention@0.0.2
 node scripts/smoke-throughline.mjs
 node scripts/smoke-assay.mjs
 node scripts/smoke-preceptor.mjs
+node scripts/smoke-retention.mjs
 npx --yes skills add . --list
 ```
 

@@ -1,6 +1,6 @@
 # API and validation
 
-All public imports come from @0xbuff/assay. Schema 4, package 0.0.1, evaluator v0.0.5 and composed-required-v1 are separate identities.
+All public imports come from @0xbuff/assay. Schema 4, package 0.0.2, evaluator v0.0.5 and composed-required-v1 are separate identities.
 
 | Function or constant | Purpose |
 | --- | --- |
@@ -21,7 +21,7 @@ Creators, verification and structural parsers return ValidationResult: ok true w
 
 Evaluate returns a complete result for pass/fail/inconclusive/evaluation_error with schemaVersion, definition, evidenceDigest, optional artifactDigest, outcome, policyVersion, findings, evaluator and warnings. Each finding has criterionId, outcome, reasonCode, evidenceRefs, evaluatorId and evaluatorVersion.
 
-Invalid_definition, invalid_reference and invalid_evidence are separate failures with outcome and diagnostics only, not findings. Definition is verified first, then the supplied reference bundle, then evidence.
+invalid_definition, invalid_reference and invalid_evidence are separate failures with outcome and diagnostics only, not findings. Definition is verified first, then the supplied reference bundle, then evidence.
 
 | Finding outcome | Reasons |
 | --- | --- |

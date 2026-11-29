@@ -8,6 +8,7 @@ A collection of self-contained [Agent Skills](https://agentskills.io) for buildi
 | --- | --- | --- |
 | [Assay](skills/assay/SKILL.md) | Define, evaluate, validate, and integrate technical assessments. | `npx skills add https://github.com/0xbuffdev/skills --skill assay` |
 | [Preceptor](skills/preceptor/SKILL.md) | Plan instruction and integrate scoped model assistance, memory and committed summaries. | `npx skills add https://github.com/0xbuffdev/skills --skill preceptor` |
+| [Retention](skills/retention/SKILL.md) | Schedule reviews, reconcile learning history and evaluate advisory candidate readiness. | `npx skills add https://github.com/0xbuffdev/skills --skill retention` |
 | [Throughline](skills/throughline/SKILL.md) | Author, compile, validate, and embed step-by-step Throughline visualizations. | `npx skills add https://github.com/0xbuffdev/skills --skill throughline` |
 
 ### Assay
@@ -26,7 +27,7 @@ Install the runtime separately in the consuming project:
 npm install @0xbuff/assay
 ```
 
-The skill targets `@0xbuff/assay@0.0.1` (Node.js 24+ ESM, schema 4). Its local references and runnable examples cover evaluation, observation acquisition, protected expectations and public projection. See [the skill](skills/assay/SKILL.md) and [Assay documentation](https://docs.0xbuff.com/docs/assay).
+The skill targets `@0xbuff/assay@0.0.2` (Node.js 24+ ESM, schema 4). Its local references and runnable examples cover evaluation, observation acquisition, protected expectations and public projection. See [the skill](skills/assay/SKILL.md) and [Assay documentation](https://docs.0xbuff.com/docs/assay).
 
 ### Preceptor
 
@@ -43,6 +44,24 @@ npm install @0xbuff/preceptor
 ```
 
 The skill targets `@0xbuff/preceptor@0.0.2` (Node.js 24+ ESM). Its references and examples cover model-free planning, scoped ports, narrative memory and committed host feedback. See [the skill](skills/preceptor/SKILL.md) and [Preceptor documentation](https://docs.0xbuff.com/docs/preceptor).
+
+### Retention
+
+Retention calculates review dates and ranks due concepts from learning observations. It can also evaluate candidate readiness from independently admitted credited evidence.
+
+Install the skill:
+
+```sh
+npx skills add https://github.com/0xbuffdev/skills --skill retention
+```
+
+Install the runtime in the consuming project:
+
+```sh
+npm install @0xbuff/retention
+```
+
+The skill targets `@0xbuff/retention@0.0.2` (Node.js 24+ ESM; compatible ES2022 browser builds). Its references and examples cover policies, event replay, due ranking and advisory readiness. See [the skill](skills/retention/SKILL.md) and [Retention documentation](https://docs.0xbuff.com/docs/retention).
 
 ### Throughline
 
@@ -72,6 +91,10 @@ The skill targets `@0xbuff/throughline@0.0.2`; the interactive player additional
 │   │   ├── references/
 │   │   └── assets/
 │   ├── preceptor/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   └── assets/
+│   ├── retention/
 │   │   ├── SKILL.md
 │   │   ├── references/
 │   │   └── assets/
